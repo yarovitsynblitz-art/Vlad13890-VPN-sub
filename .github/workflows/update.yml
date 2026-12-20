@@ -47,9 +47,12 @@ jobs:
 
           mv clash.yaml.tmp clash.yaml
           cp clash.yaml configs/clash.yaml
-          base64 -w0 configs/v2ray.txt > subscription.txt
 
+          # update.py также пишет subscription.txt и Vlad13890-VPN.txt
+          # с метаданными Happ (#profile-title, #subscription-userinfo, ...)
           python3 scripts/update.py headers_clash.txt
+          test -s subscription.txt
+          test -s Vlad13890-VPN.txt
 
           rm -f sub_b64.tmp headers_clash.txt
 

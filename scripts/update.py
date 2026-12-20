@@ -153,6 +153,25 @@ def main() -> None:
         encoding="utf-8",
     )
 
+    # Подписка для Happ: метаданные в теле файла (#profile-title и т.д.)
+    # Источник: https://www.happ.su/main/ru/dev-docs/app-management
+    uris_path = ROOT / "configs" / "v2ray.txt"
+    if uris_path.exists() and expire and total:
+        meta = [
+            "#profile-title: Vlad13890 VPN",
+            f"#profile-update-interval: {interval}",
+            f"#subscription-userinfo: upload={upload}; download={download}; "
+            f"total={total}; expire={expire}",
+            "#profile-web-page-url: https://yarovitsynblitz-art.github.io/Vlad13890-VPN-sub/",
+            "#support-url: https://t.me/desertvpn_support_bot",
+        ]
+        uris = uris_path.read_text(encoding="utf-8").strip()
+        body = "\n".join(meta) + "\n" + uris + "\n"
+        for fname in ("subscription.txt", "Vlad13890-VPN.txt"):
+            (ROOT / fname).write_text(body, encoding="utf-8")
+        print(f"OK: subscription.txt и Vlad13890-VPN.txt обновлены "
+              f"(метаданных: {len(meta)})")
+
     used_gb = used / 1024**3
     total_gb = total / 1024**3
     print(f"OK: серверов={len(servers)}, трафик={used_gb:.2f}/{total_gb:.2f} ГБ, "

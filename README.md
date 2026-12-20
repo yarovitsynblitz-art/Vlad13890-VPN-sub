@@ -12,7 +12,21 @@
 
 > `yarovitsynblitz-art` — ваш логин GitHub.
 
-В приложении подписке можно дать название **«Vlad13890 VPN»** (настройки подписки → название).
+### Метаданные в теле подписки (Happ)
+
+Файл `subscription.txt` — обычный текст: сверху строки с `#`, которые понимает [Happ](https://www.happ.su/main/ru/dev-docs/app-management):
+
+```
+#profile-title: Vlad13890 VPN          ← название профиля
+#profile-update-interval: 1            ← автообновление, часы
+#subscription-userinfo: upload=…; download=…; total=…; expire=…   ← полоска трафика и срок
+#profile-web-page-url: …               ← кнопка «сайт» на страницу Vlad13890 VPN
+#support-url: https://t.me/desertvpn_support_bot
+vless://…
+hysteria2://…
+```
+
+Все значения пересчитываются при каждом автообновлении (каждые 30 минут). Остальные приложения (v2rayNG, Streisand, NekoBox) игнорируют строки `#` и читают серверы как обычный список.
 
 ## ⚙️ Как это работает
 
