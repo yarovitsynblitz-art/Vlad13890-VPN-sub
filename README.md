@@ -1,12 +1,15 @@
 # Vlad13890 VPN — подписка
 
-Красивая страница подписки + автоматическое обновление конфигов **каждые 30 минут** с оригинального источника.
+Личный веб-кабинет в фирменной оранжевой гамме + автоматическое обновление конфигов **каждые 30 минут** с оригинального источника.
+
+> Оранжевый дизайн относится к веб-странице. Happ показывает собственный интерфейс приложения: подписка может передать туда название, статистику и срок действия, но не изменить тему или цвет экранов.
 
 ## 🔗 Ссылки для приложений
 
 | Назначение | Ссылка |
 |---|---|
-| 📱 Основная подписка (v2rayNG, Happ Proxy, Streisand, NekoBox, V2Box) | `https://raw.githubusercontent.com/yarovitsynblitz-art/Vlad13890-VPN-sub/main/subscription.txt` |
+| 📱 Happ (имя профиля, трафик, срок) | `https://raw.githubusercontent.com/yarovitsynblitz-art/Vlad13890-VPN-sub/main/subscription.txt` |
+| 🔗 Чистый список URI для Xray-клиентов | `https://raw.githubusercontent.com/yarovitsynblitz-art/Vlad13890-VPN-sub/main/configs/v2ray.txt` |
 | ⚡ Clash / Clash Meta (Clash Verge, FlClash, Mihomo) | `https://raw.githubusercontent.com/yarovitsynblitz-art/Vlad13890-VPN-sub/main/clash.yaml` |
 | 🌐 Страница подписки (GitHub Pages) | `https://yarovitsynblitz-art.github.io/Vlad13890-VPN-sub/` |
 
@@ -26,7 +29,7 @@ vless://…
 hysteria2://…
 ```
 
-Все значения пересчитываются при каждом автообновлении (каждые 30 минут). Остальные приложения (v2rayNG, Streisand, NekoBox) игнорируют строки `#` и читают серверы как обычный список.
+Метаданные пересчитываются при каждом обновлении файла с оригинала. Для клиентов, которым нужен список URI без строк с метаданными, используйте `configs/v2ray.txt`.
 
 ## ⚙️ Как это работает
 
@@ -52,8 +55,9 @@ index.html (страница Vlad13890 VPN) читает data/*.json → все�
 ## 📁 Структура
 
 ```
-├── index.html                 # страница подписки (оранжевый стиль, Vlad13890 VPN)
-├── subscription.txt           # основная подписка, base64 (для v2rayNG и др.)
+├── index.html                 # оранжевый веб-кабинет Vlad13890 VPN
+├── assets/hero-orbit.webp      # иллюстрация главного экрана
+├── subscription.txt           # Happ-подписка с метаданными
 ├── clash.yaml                 # Clash/Meta конфиг
 ├── configs/
 │   ├── v2ray.txt              # те же URI в открытом виде
