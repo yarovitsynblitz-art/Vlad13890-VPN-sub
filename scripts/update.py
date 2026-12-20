@@ -11,6 +11,7 @@ import math
 import pathlib
 import re
 import sys
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 headers_path = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "headers_clash.txt"
@@ -103,6 +104,52 @@ def parse_clash_servers(path: pathlib.Path) -> list:
     return result
 
 
+PROTO_STYLE = {
+    "hysteria2": "⚡ Hysteria2",
+    "vless reality": "🛡️ Reality",
+    "vless xhttp": "🚀 XHTTP",
+    "vless": "🛡️ VLESS",
+    "vmess websocket": "🌐 WebSocket",
+    "vmess": "🔸 VMess",
+    "trojan": "🔸 Trojan",
+    "shadowsocks": "🔸 Shadowsocks",
+}
+
+
+def pretty_name(name: str) -> str:
+    """«🇩🇪 Германия [VLESS Reality]» → «🇩🇪 Германия · 🛡️ Reality».
+
+    Флаг остаётся первым emoji — Happ использует его как иконку сервера.
+    """
+    m = re.match(r"^(.*?)\s*\[(.+?)\]\s*$", name)
+    if not m:
+        return name
+    place, proto = m.group(1).strip(), m.group(2).strip()
+    styled = PROTO_STYLE.get(proto.lower(), f"🔸 {proto}")
+    result = f"{place} · {styled}"
+    return result if len(result) <= 30 else name
+
+
+def pretty_uri(uri: str) -> str:
+    uri = uri.strip()
+    if uri.startswith("vmess://"):
+        try:
+            raw = uri[8:]
+            raw += "=" * (-len(raw) % 4)
+            cfg = json.loads(base64.b64decode(raw).decode("utf-8"))
+            cfg["ps"] = pretty_name(cfg.get("ps", ""))
+            enc = base64.b64encode(
+                json.dumps(cfg, ensure_ascii=False).encode("utf-8")).decode()
+            return "vmess://" + enc
+        except Exception:
+            return uri
+    if "#" not in uri:
+        return uri
+    head, frag = uri.split("#", 1)
+    new = pretty_name(urllib.parse.unquote(frag))
+    return f"{head}#{urllib.parse.quote(new, safe='')}"
+
+
 def main() -> None:
     headers = parse_headers(headers_path)
 
@@ -157,15 +204,27 @@ def main() -> None:
     # Источник: https://www.happ.su/main/ru/dev-docs/app-management
     uris_path = ROOT / "configs" / "v2ray.txt"
     if uris_path.exists() and expire and total:
+        used_gb_ = used / 1024**3
+        total_gb_ = total / 1024**3
+        announce = (
+            f"🧡 Vlad13890 VPN · осталось {days_left} дн. · "
+            f"{used_gb_:.1f} из {total_gb_:.0f} ГБ · "
+            "серверы обновляются каждые 30 мин ⚡"
+        )[:200]
+        announce_b64 = base64.b64encode(announce.encode("utf-8")).decode()
         meta = [
-            "#profile-title: Vlad13890 VPN",
+            "#profile-title: 🧡 Vlad13890 VPN",
             f"#profile-update-interval: {interval}",
             f"#subscription-userinfo: upload={upload}; download={download}; "
             f"total={total}; expire={expire}",
             "#profile-web-page-url: https://yarovitsynblitz-art.github.io/Vlad13890-VPN-sub/",
             "#support-url: https://t.me/desertvpn_support_bot",
+            f"#announce: base64:{announce_b64}",
         ]
-        uris = uris_path.read_text(encoding="utf-8").strip()
+        uris = "\n".join(
+            pretty_uri(u) for u in
+            uris_path.read_text(encoding="utf-8").splitlines() if u.strip()
+        )
         body = "\n".join(meta) + "\n" + uris + "\n"
         for fname in ("subscription.txt", "Vlad13890-VPN.txt"):
             (ROOT / fname).write_text(body, encoding="utf-8")
