@@ -1,0 +1,86 @@
+{
+  "updated_at": "2026-12-20T18:43:36Z",
+  "servers": [
+    {
+      "name": "🇩🇪 Германия [Hysteria2]",
+      "flag": "🇩🇪",
+      "country": "Германия",
+      "protocol": "Hysteria2",
+      "type": "hysteria2",
+      "server": "48.102.232.224",
+      "port": "1935"
+    },
+    {
+      "name": "🇩🇪 Германия [VLESS Reality]",
+      "flag": "🇩🇪",
+      "country": "Германия",
+      "protocol": "VLESS Reality",
+      "type": "vless",
+      "server": "48.102.232.224",
+      "port": "443"
+    },
+    {
+      "name": "🇩🇪 Германия [VMESS WebSocket]",
+      "flag": "🇩🇪",
+      "country": "Германия",
+      "protocol": "VMESS WebSocket",
+      "type": "vmess",
+      "server": "48.102.232.224",
+      "port": "2053"
+    },
+    {
+      "name": "🇩🇪 Германия [VLESS XHTTP]",
+      "flag": "🇩🇪",
+      "country": "Германия",
+      "protocol": "VLESS XHTTP",
+      "type": "vless",
+      "server": "48.102.232.224",
+      "port": "2087"
+    },
+    {
+      "name": "🇳🇱 Нидерланды [Hysteria2]",
+      "flag": "🇳🇱",
+      "country": "Нидерланды",
+      "protocol": "Hysteria2",
+      "type": "hysteria2",
+      "server": "144.31.233.229",
+      "port": "1935"
+    },
+    {
+      "name": "🇳🇱 Нидерланды [VLESS Reality]",
+      "flag": "🇳🇱",
+      "country": "Нидерланды",
+      "protocol": "VLESS Reality",
+      "type": "vless",
+      "server": "144.31.233.229",
+      "port": "443"
+    },
+    {
+      "name": "🇳🇱 Нидерланды [VMESS WebSocket]",
+      "flag": "🇳🇱",
+      "country": "Нидерланды",
+      "protocol": "VMESS WebSocket",
+      "type": "vmess",
+      "server": "144.31.233.229",
+      "port": "2053"
+    },
+    {
+      "name": "🇳🇱 Нидерланды [VLESS XHTTP]",
+      "flag": "🇳🇱",
+      "country": "Нидерланды",
+      "protocol": "VLESS XHTTP",
+      "type": "vless",
+      "server": "144.31.233.229",
+      "port": "2087"
+    },
+    {
+      "name": "🇦🇹 Австрия [VLESS Reality]",
+      "flag": "🇦🇹",
+      "country": "Австрия",
+      "protocol": "VLESS Reality",
+      "type": "vless",
+      "server": "195.133.88.46",
+      "port": "443"
+    }
+  ]
+}

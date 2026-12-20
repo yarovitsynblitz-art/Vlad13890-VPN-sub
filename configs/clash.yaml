@@ -1,0 +1,200 @@
+mode: rule
+mixed-port: 7890
+ipv6: true
+tun:
+  enable: true
+  stack: mixed
+  dns-hijack:
+  - any:53
+  auto-route: true
+  auto-detect-interface: true
+  strict-route: true
+dns:
+  enable: true
+  listen: :1053
+  ipv6: true
+  nameserver:
+  - https://1.1.1.1/dns-query#PROXY
+  proxy-server-nameserver:
+  - 8.8.8.8
+  - 1.1.1.1
+sniffer:
+  enable: true
+  override-destination: true
+  sniff:
+    HTTP:
+      ports:
+      - 80
+      - 8080-8880
+    TLS:
+      ports:
+      - 443
+      - 8443
+    QUIC:
+      ports:
+      - 443
+      - 8443
+proxies:
+- alpn:
+  - h3
+  name: 🇩🇪 Германия [Hysteria2]
+  password: SeCczvVS_aR7Dmx6MVWqx2W5ib4ifcbr
+  port: 1935
+  server: 48.102.232.224
+  sni: maple-ferry.justext.space
+  tls: true
+  type: hysteria2
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: 🇩🇪 Германия [VLESS Reality]
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: gsPHqU_IFyXq5Tu8U-oGZzIn3i0W0qXi6uzcwHx-Bj4
+    short-id: 6eed7d53ee931f18
+  server: 48.102.232.224
+  servername: d1.awsstatic.com
+  tcp-opts: {}
+  tls: true
+  type: vless
+  udp: true
+  uuid: 6b8327f9-226c-4bd2-859f-3d21ad74169d
+- alpn:
+  - h2
+  - http/1.1
+  alterId: 0
+  cipher: auto
+  client-fingerprint: firefox
+  name: 🇩🇪 Германия [VMESS WebSocket]
+  network: ws
+  port: 2053
+  server: 48.102.232.224
+  servername: maple-ferry.justext.space
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 42873624-0f81-4f4e-8d70-76a9a423480b
+  ws-opts:
+    headers:
+      Host: maple-ferry.justext.space
+    path: /api/stream/4a88d1e3
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  name: 🇩🇪 Германия [VLESS XHTTP]
+  network: xhttp
+  port: 2087
+  server: 48.102.232.224
+  servername: maple-ferry.justext.space
+  tls: true
+  type: vless
+  udp: true
+  uuid: 6b8327f9-226c-4bd2-859f-3d21ad74169d
+  xhttp-opts:
+    host: maple-ferry.justext.space
+    mode: packet-up
+    path: /assets/js/c731b77c.bundle
+- alpn:
+  - h3
+  name: 🇳🇱 Нидерланды [Hysteria2]
+  password: SeCczvVS_aR7Dmx6MVWqx2W5ib4ifcbr
+  port: 1935
+  server: 144.31.233.229
+  sni: nl.desert.smartaisupport.ru
+  tls: true
+  type: hysteria2
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: 🇳🇱 Нидерланды [VLESS Reality]
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: 5_LT4F3YLVz5l6euWR-VoOtcxvt96hhoZg4gjc5Ka3c
+    short-id: 88ba3d5fe7e7
+  server: 144.31.233.229
+  servername: linden-wharf.justext.space
+  tcp-opts: {}
+  tls: true
+  type: vless
+  udp: true
+  uuid: 6b8327f9-226c-4bd2-859f-3d21ad74169d
+- alpn:
+  - h2
+  - http/1.1
+  alterId: 0
+  cipher: auto
+  client-fingerprint: firefox
+  name: 🇳🇱 Нидерланды [VMESS WebSocket]
+  network: ws
+  port: 2053
+  server: 144.31.233.229
+  servername: nl.desert.smartaisupport.ru
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 42873624-0f81-4f4e-8d70-76a9a423480b
+  ws-opts:
+    headers:
+      Host: nl.desert.smartaisupport.ru
+    path: /dv-ws
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  name: 🇳🇱 Нидерланды [VLESS XHTTP]
+  network: xhttp
+  port: 2087
+  server: 144.31.233.229
+  servername: nl.desert.smartaisupport.ru
+  tls: true
+  type: vless
+  udp: true
+  uuid: 6b8327f9-226c-4bd2-859f-3d21ad74169d
+  xhttp-opts:
+    host: nl.desert.smartaisupport.ru
+    mode: packet-up
+    path: /dv-xh
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: 🇦🇹 Австрия [VLESS Reality]
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: RcICS8lf399IL7wqG-d8PFuMMhWPGJXodGrxffUlfVI
+    short-id: 66608758fde3afe4
+  server: 195.133.88.46
+  servername: dune-bakery.justext.space
+  tcp-opts: {}
+  tls: true
+  type: vless
+  udp: true
+  uuid: 6b8327f9-226c-4bd2-859f-3d21ad74169d
+proxy-groups:
+- name: PROXY
+  type: select
+  proxies:
+  - Fastest
+  - 🇩🇪 Германия [Hysteria2]
+  - 🇩🇪 Германия [VLESS Reality]
+  - 🇩🇪 Германия [VMESS WebSocket]
+  - 🇩🇪 Германия [VLESS XHTTP]
+  - 🇳🇱 Нидерланды [Hysteria2]
+  - 🇳🇱 Нидерланды [VLESS Reality]
+  - 🇳🇱 Нидерланды [VMESS WebSocket]
+  - 🇳🇱 Нидерланды [VLESS XHTTP]
+  - 🇦🇹 Австрия [VLESS Reality]
+- name: Fastest
+  type: url-test
+  proxies:
+  - 🇩🇪 Германия [Hysteria2]
+  - 🇩🇪 Германия [VLESS Reality]
+  - 🇩🇪 Германия [VMESS WebSocket]
+  - 🇩🇪 Германия [VLESS XHTTP]
+  - 🇳🇱 Нидерланды [Hysteria2]
+  - 🇳🇱 Нидерланды [VLESS Reality]
+  - 🇳🇱 Нидерланды [VMESS WebSocket]
+  - 🇳🇱 Нидерланды [VLESS XHTTP]
+  - 🇦🇹 Австрия [VLESS Reality]
+rules:
+- MATCH,PROXY

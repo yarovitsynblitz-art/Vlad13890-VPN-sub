@@ -1,0 +1,4 @@
+.DS_Store
+*.tmp
+headers_*.txt
+sub_b64.tmp

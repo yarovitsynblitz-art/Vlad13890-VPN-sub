@@ -1,0 +1,68 @@
+name: 🔄 Обновление подписки с оригинала
+
+on:
+  schedule:
+    - cron: '13,43 * * * *'   # каждые 30 минут
+  workflow_dispatch:           # ручной запуск из вкладки Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: subscription-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Скачивание конфигов с оригинала
+        env:
+          SUB_URL: ${{ secrets.SUB_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SUB_URL:-}" ]; then
+            echo "::error::Секрет SUB_URL не задан. Добавьте его в Settings → Secrets and variables → Actions"
+            exit 1
+          fi
+
+          # Clash-конфиг (по User-Agent Clash возвращается YAML)
+          curl -fsSL --retry 3 --retry-delay 5 --max-time 90 \
+            -A 'ClashMetaForAndroid/2.11.1' \
+            -D headers_clash.txt "$SUB_URL" -o clash.yaml.tmp
+
+          # Список URI (по User-Agent v2rayNG возвращается base64)
+          curl -fsSL --retry 3 --retry-delay 5 --max-time 90 \
+            -A 'v2rayNG/1.8.18' "$SUB_URL" -o sub_b64.tmp
+
+          grep -q '^proxies:' clash.yaml.tmp || { echo "::error::Некорректный Clash-конфиг"; exit 1; }
+          tr -d '\n\r\t ' < sub_b64.tmp | base64 -d > configs/v2ray.txt
+          grep -q '://' configs/v2ray.txt || { echo "::error::Пустой список URI"; exit 1; }
+
+          mv clash.yaml.tmp clash.yaml
+          cp clash.yaml configs/clash.yaml
+          base64 -w0 configs/v2ray.txt > subscription.txt
+
+          python3 scripts/update.py headers_clash.txt
+
+          rm -f sub_b64.tmp headers_clash.txt
+
+      - name: Коммит и пуш
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "Изменений нет — конфиги уже актуальны"
+            exit 0
+          fi
+          git commit -m "chore: автообновление конфигов $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git pull --rebase origin main
+          git push

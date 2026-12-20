@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vlad13890 VPN — подписка</title>
+<meta name="description" content="Vlad13890 VPN — подписка на VPN. Актуальные конфиги, автообновление каждые 30 минут.">
+<meta property="og:title" content="Vlad13890 VPN">
+<meta property="og:description" content="Подписка Vlad13890 VPN — конфиги обновляются автоматически каждые 30 минут">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7a00'/%3E%3Cstop offset='1' stop-color='%23ffb347'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 2 4 7v9c0 7.2 5.1 12.4 12 14 6.9-1.6 12-6.8 12-14V7L16 2z' fill='url(%23g)'/%3E%3Cpath d='M17.5 8l-7 10h5l-1.5 6 7-10h-5l1.5-6z' fill='%2314100c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#100c09;
+    --card1:rgba(255,255,255,.055);
+    --card2:rgba(255,255,255,.02);
+    --border:rgba(255,157,60,.16);
+    --border-hi:rgba(255,157,60,.4);
+    --o1:#ff7a00;
+    --o2:#ff9d3c;
+    --o3:#ffb347;
+    --ink:#f7f2ec;
+    --muted:#b3a79b;
+    --dim:#7d746a;
+    --good:#5ad07a;
+    --grad:linear-gradient(135deg,#ff7a00 0%,#ff9d3c 55%,#ffb347 100%);
+    --radius:20px;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* фоновые оранжевые свечения */
+  body::before,body::after{
+    content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(120px);pointer-events:none;
+  }
+  body::before{width:620px;height:620px;top:-220px;left:-180px;background:radial-gradient(circle,rgba(255,122,0,.22),transparent 65%);animation:float1 14s ease-in-out infinite alternate}
+  body::after{width:560px;height:560px;bottom:-200px;right:-160px;background:radial-gradient(circle,rgba(255,179,71,.16),transparent 65%);animation:float2 16s ease-in-out infinite alternate}
+  @keyframes float1{to{transform:translate(60px,40px)}}
+  @keyframes float2{to{transform:translate(-50px,-40px)}}
+
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 60px}
+
+  /* ── шапка ── */
+  header{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:26px 0 22px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:13px}
+  .brand .logo{
+    width:46px;height:46px;border-radius:14px;background:var(--grad);
+    display:grid;place-items:center;box-shadow:0 8px 26px rgba(255,122,0,.35), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .brand h1{
+    font-size:24px;font-weight:800;letter-spacing:-.4px;line-height:1.1;
+    background:linear-gradient(90deg,#fff 10%,var(--o3) 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .brand .sub{font-size:12.5px;color:var(--muted);margin-top:2px;font-weight:500}
+  .head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;
+    font-size:13px;font-weight:700;letter-spacing:.4px;
+    background:rgba(255,122,0,.12);border:1px solid var(--border-hi);color:var(--o3);
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(90,208,122,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(90,208,122,0)}100%{box-shadow:0 0 0 0 rgba(90,208,122,0)}}
+  .badge.ghost{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:var(--muted);font-weight:600}
+
+  /* ── карточки ── */
+  .card{
+    position:relative;border-radius:var(--radius);
+    background:linear-gradient(160deg,var(--card1),var(--card2));
+    border:1px solid var(--border);
+    padding:26px;margin-bottom:20px;
+    backdrop-filter:blur(6px);
+    box-shadow:0 18px 50px rgba(0,0,0,.35);
+    opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;
+  }
+  .card.vis{opacity:1;transform:none}
+  .card::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(135deg,rgba(255,157,60,.09),transparent 38%);
+  }
+  .card h2{
+    font-size:15px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;
+    color:var(--o3);margin-bottom:18px;display:flex;align-items:center;gap:10px;
+  }
+  .card h2 .ico{width:26px;height:26px;border-radius:8px;background:rgba(255,122,0,.15);display:grid;place-items:center;font-size:13px}
+
+  /* ── статус ── */
+  .status-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+  .status-top .big{font-size:26px;font-weight:800;letter-spacing:-.5px}
+  .status-top .big span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .expire-pill{
+    padding:10px 16px;border-radius:14px;background:rgba(255,122,0,.1);
+    border:1px solid var(--border);font-weight:700;font-size:14.5px;color:var(--o3);
+    font-variant-numeric:tabular-nums;
+  }
+  .expire-pill small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px;letter-spacing:.3px}
+
+  .bar-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;gap:10px;flex-wrap:wrap}
+  .bar-head .used{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+  .bar-head .used b{color:var(--o3);font-size:21px}
+  .bar-head .pct{font-size:13px;color:var(--muted);font-weight:600}
+  .bar{
+    height:16px;border-radius:999px;background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.07);overflow:hidden;position:relative;
+  }
+  .bar .fill{
+    height:100%;width:0;border-radius:999px;background:var(--grad);
+    box-shadow:0 0 18px rgba(255,140,20,.55);
+    transition:width 1.3s cubic-bezier(.22,1,.36,1);position:relative;min-width:6px;
+  }
+  .bar .fill::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.45) 50%,transparent 80%);
+    background-size:200% 100%;animation:shine 2.6s linear infinite;
+  }
+  @keyframes shine{to{background-position:-200% 0}}
+  .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+  .mini{
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);
+    border-radius:14px;padding:13px 15px;
+  }
+  .mini .k{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px}
+  .mini .v{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+  .mini .v.accent{color:var(--o3)}
+  .fresh{margin-top:16px;display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);font-weight:600;flex-wrap:wrap}
+  .fresh .fdot{width:8px;height:8px;border-radius:50%;background:var(--good);flex:none}
+  .fresh.stale .fdot{background:var(--o2)}
+  .fresh code{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.05);padding:2px 7px;border-radius:6px;color:var(--dim)}
+
+  /* ── ссылки ── */
+  .link-row{
+    display:flex;align-items:center;gap:15px;padding:16px;border-radius:16px;
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);
+    margin-bottom:12px;transition:border-color .25s,background .25s;flex-wrap:wrap;
+  }
+  .link-row:hover{border-color:var(--border-hi);background:rgba(255,122,0,.06)}
+  .link-row .lico{
+    width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;
+    background:var(--grad);font-size:21px;box-shadow:0 6px 18px rgba(255,122,0,.3);
+  }
+  .link-row .lico.alt{background:linear-gradient(135deg,#3a322b,#241d17);border:1px solid var(--border);box-shadow:none}
+  .link-meta{flex:1;min-width:200px}
+  .link-meta .t{font-weight:800;font-size:15.5px;margin-bottom:3px}
+  .link-meta .d{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:7px}
+  .link-meta .u{
+    font-family:var(--mono);font-size:12px;color:var(--o3);background:rgba(0,0,0,.3);
+    padding:6px 10px;border-radius:8px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    border:1px solid rgba(255,255,255,.06);
+  }
+  .btns{display:flex;gap:9px;flex:none}
+  button.btn{
+    font-family:inherit;font-weight:700;font-size:13.5px;border:none;cursor:pointer;
+    padding:11px 17px;border-radius:12px;transition:transform .15s,box-shadow .2s,background .2s;
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  }
+  button.btn:active{transform:scale(.96)}
+  .btn.primary{background:var(--grad);color:#1b1105;box-shadow:0 6px 18px rgba(255,122,0,.32)}
+  .btn.primary:hover{box-shadow:0 8px 24px rgba(255,122,0,.45)}
+  .btn.ghost{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid rgba(255,255,255,.13)}
+  .btn.ghost:hover{background:rgba(255,255,255,.09);border-color:var(--border-hi)}
+  .note{
+    margin-top:14px;padding:13px 16px;border-radius:13px;font-size:13px;line-height:1.55;
+    background:rgba(255,122,0,.07);border:1px dashed var(--border-hi);color:var(--muted);font-weight:600;
+  }
+  .note b{color:var(--o3)}
+  .mirror{display:flex;align-items:center;gap:10px;margin-top:4px;flex-wrap:wrap;font-size:12.5px;color:var(--dim);font-weight:600}
+  .mirror a,.mirror button{
+    font-family:var(--mono);font-size:11.5px;color:var(--muted);background:none;border:none;cursor:pointer;
+    text-decoration:underline;text-decoration-color:rgba(255,157,60,.4);padding:0;font-weight:500;
+  }
+  .mirror button:hover{color:var(--o3)}
+
+  /* ── серверы ── */
+  .servers{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:13px}
+  .srv{
+    display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:16px;
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);
+    transition:transform .2s,border-color .2s,background .2s;
+  }
+  .srv:hover{transform:translateY(-3px);border-color:var(--border-hi);background:rgba(255,122,0,.06)}
+  .srv .flag{font-size:29px;line-height:1;flex:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.4))}
+  .srv .info{flex:1;min-width:0}
+  .srv .cn{font-weight:800;font-size:15px;margin-bottom:5px}
+  .srv .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .chip{
+    font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+    padding:4px 9px;border-radius:7px;background:rgba(255,122,0,.16);
+    border:1px solid var(--border-hi);color:var(--o3);
+  }
+  .srv .hp{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+  .count-chip{
+    margin-left:auto;font-size:13px;font-weight:800;color:#1b1105;background:var(--grad);
+    padding:5px 13px;border-radius:999px;
+  }
+
+  /* ── инструкция ── */
+  .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+  .app{
+    padding:18px;border-radius:16px;background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.08);transition:border-color .2s;
+  }
+  .app:hover{border-color:var(--border-hi)}
+  .app .an{font-weight:800;font-size:15.5px;margin-bottom:10px;display:flex;align-items:center;gap:9px}
+  .app .an .ae{font-size:19px}
+  .app ol{margin-left:17px;font-size:13px;color:var(--muted);line-height:1.75;font-weight:600}
+  .app ol li::marker{color:var(--o3);font-weight:800}
+  .app ol li b{color:var(--ink)}
+
+  /* ── подвал ── */
+  footer{
+    text-align:center;padding:34px 20px 10px;color:var(--dim);font-size:13px;font-weight:600;line-height:1.8;
+  }
+  footer .fbrand{
+    font-weight:800;font-size:16px;margin-bottom:6px;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+    display:inline-block;
+  }
+
+  /* ── тост ── */
+  #toast{
+    position:fixed;left:50%;bottom:30px;transform:translate(-50%,80px);z-index:99;
+    background:#1c1610;border:1px solid var(--border-hi);color:var(--ink);
+    padding:13px 24px;border-radius:14px;font-weight:700;font-size:14.5px;
+    box-shadow:0 14px 40px rgba(0,0,0,.5);opacity:0;transition:.35s cubic-bezier(.22,1,.36,1);
+    pointer-events:none;display:flex;align-items:center;gap:9px;
+  }
+  #toast.show{transform:translate(-50%,0);opacity:1}
+  #toast .ok{color:var(--good);font-weight:800}
+
+  @media (max-width:640px){
+    .card{padding:20px 16px}
+    .brand h1{font-size:20px}
+    .mini-stats{grid-template-columns:1fr 1fr}
+    .mini-stats .mini:last-child{grid-column:1/-1}
+    .status-top .big{font-size:21px}
+    .btns{width:100%}
+    .btns .btn{flex:1;justify-content:center}
+    .servers{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .card{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ══════════ ШАПКА ══════════ -->
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <path d="M16 3 5 7.5v8.2C5 22.2 9.7 27 16 28.5 22.3 27 27 22.2 27 15.7V7.5L16 3z" fill="rgba(20,16,12,.28)" stroke="rgba(255,255,255,.85)" stroke-width="1.6"/>
+          <path d="M17.8 9l-6.4 8.8h4.4L14.4 23l6.4-8.8h-4.4L17.8 9z" fill="#fff"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Vlad13890 VPN</h1>
+        <div class="sub">Подписка · автообновление каждые 30 минут</div>
+      </div>
+    </div>
+    <div class="head-right">
+      <span class="badge"><span class="dot"></span>АКТИВНА</span>
+      <span class="badge ghost" id="srv-badge">9 серверов</span>
+    </div>
+  </header>
+
+  <!-- ══════════ СТАТУС ══════════ -->
+  <section class="card" id="status-card">
+    <h2><span class="ico">📊</span>Статус подписки</h2>
+    <div class="status-top">
+      <div class="big">Подписка <span>активна</span></div>
+      <div class="expire-pill" id="expire-pill">Истекает: —<small>загрузка…</small></div>
+    </div>
+
+    <div class="bar-head">
+      <div class="used">Использовано <b id="used-gb">—</b> <span style="color:var(--muted);font-weight:600">из <span id="total-gb">—</span> ГБ</span></div>
+      <div class="pct" id="pct-label">—%</div>
+    </div>
+    <div class="bar"><div class="fill" id="bar-fill"></div></div>
+
+    <div class="mini-stats">
+      <div class="mini"><div class="k">Использовано</div><div class="v accent" id="m-used">—</div></div>
+      <div class="mini"><div class="k">Осталось</div><div class="v" id="m-left">—</div></div>
+      <div class="mini"><div class="k">Лимит</div><div class="v" id="m-total">—</div></div>
+    </div>
+
+    <div class="fresh" id="fresh-line">
+      <span class="fdot"></span>
+      <span id="fresh-text">Обновление данных…</span>
+      <span>·</span>
+      <span>Источник: оригинал <code>каждые 30 мин</code></span>
+    </div>
+  </section>
+
+  <!-- ══════════ ССЫЛКИ ══════════ -->
+  <section class="card" id="links-card">
+    <h2><span class="ico">🔗</span>Ссылка на подписку</h2>
+
+    <div class="link-row">
+      <div class="lico">📱</div>
+      <div class="link-meta">
+        <div class="t">Основная подписка</div>
+        <div class="d">v2rayNG · Happ Proxy · Streisand · NekoBox · V2Box · v2rayN</div>
+        <span class="u" id="url-main">—</span>
+      </div>
+      <div class="btns">
+        <button class="btn primary" data-copy-target="url-main">📋 Копировать</button>
+        <a class="btn ghost" id="open-main" target="_blank" rel="noopener">↗ Открыть</a>
+      </div>
+    </div>
+
+    <div class="link-row">
+      <div class="lico alt">⚡</div>
+      <div class="link-meta">
+        <div class="t">Clash / Clash Meta</div>
+        <div class="d">Clash Verge · FlClash · Mihomo · ClashX · Stash</div>
+        <span class="u" id="url-clash">—</span>
+      </div>
+      <div class="btns">
+        <button class="btn primary" data-copy-target="url-clash">📋 Копировать</button>
+        <a class="btn ghost" id="open-clash" target="_blank" rel="noopener">↗ Открыть</a>
+      </div>
+    </div>
+
+    <div class="mirror">
+      <span>Резервная ссылка (CDN):</span>
+      <button id="copy-mirror">subscription.txt через jsDelivr</button>
+      <span>·</span>
+      <button id="copy-mirror-clash">clash.yaml через jsDelivr</button>
+    </div>
+
+    <div class="note">
+      ⚡ Конфиги подтягиваются <b>с оригинала каждые 30 минут</b> через GitHub Actions — ссылки всегда актуальны.
+      В приложении подписке можно дать имя <b>«Vlad13890 VPN»</b> (настройки подписки → название).
+    </div>
+  </section>
+
+  <!-- ══════════ СЕРВЕРЫ ══════════ -->
+  <section class="card" id="servers-card">
+    <h2><span class="ico">🌍</span>Серверы <span class="count-chip" id="count-chip">9 шт.</span></h2>
+    <div class="servers" id="servers-grid"><!-- JS --></div>
+  </section>
+
+  <!-- ══════════ КАК ПОДКЛЮЧИТЬ ══════════ -->
+  <section class="card" id="howto-card">
+    <h2><span class="ico">🚀</span>Как подключить</h2>
+    <div class="apps">
+      <div class="app">
+        <div class="an"><span class="ae">🤖</span>v2rayNG / Happ Proxy</div>
+        <ol>
+          <li>Нажмите <b>«Копировать»</b> у основной ссылки</li>
+          <li>Откройте приложение → <b>Подписки</b></li>
+          <li><b>+</b> → вставьте ссылку → название <b>Vlad13890 VPN</b></li>
+          <li>Обновите подписку и подключитесь</li>
+        </ol>
+      </div>
+      <div class="app">
+        <div class="an"><span class="ae">⚡</span>Clash Meta / FlClash</div>
+        <ol>
+          <li>Скопируйте ссылку <b>Clash / Clash Meta</b></li>
+          <li>Приложение → <b>Профили</b> → <b>+</b></li>
+          <li>Вставьте ссылку и сохраните</li>
+          <li>Выберите профиль и включите VPN</li>
+        </ol>
+      </div>
+      <div class="app">
+        <div class="an"><span class="ae">🍎</span>Streisand / v2rayN</div>
+        <ol>
+          <li>Скопируйте основную ссылку</li>
+          <li>Добавьте <b>новый профиль из буфера</b></li>
+          <li>Имя: <b>Vlad13890 VPN</b></li>
+          <li>Обновите и подключитесь</li>
+        </ol>
+      </div>
+      <div class="app">
+        <div class="an"><span class="ae">🖥️</span>Clash Verge / ClashX</div>
+        <ol>
+          <li>Скопируйте ссылку <b>Clash</b></li>
+          <li>Раздел <b>Профили / Subscription</b></li>
+          <li>Новый профиль → вставьте ссылку</li>
+          <li>Обновите профиль перед подключением</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fbrand">Vlad13890 VPN</div>
+    <div>Конфиги обновляются автоматически каждые 30 минут с оригинального источника</div>
+    <div>© 2026 Vlad13890 VPN</div>
+  </footer>
+</div>
+
+<div id="toast"><span class="ok">✓</span><span id="toast-text">Скопировано</span></div>
+
+<script>
+/* ─────────── конфигурация ─────────── */
+const OWNER = "yarovitsynblitz-art";
+const REPO  = "Vlad13890-VPN-sub";
+const RAW   = `https://raw.githubusercontent.com/${OWNER}/${REPO}/main`;
+const JSDEL = `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@main`;
+
+const LINKS = {
+  main:   `${RAW}/subscription.txt`,
+  clash:  `${RAW}/clash.yaml`,
+  mirror: `${JSDEL}/subscription.txt`,
+  mirrorClash: `${JSDEL}/clash.yaml`,
+};
+
+/* ─────────── резервные данные (если data/*.json недоступны) ─────────── */
+const DEFAULT_STATS = {
+  fetched_at: "2026-12-20T18:43:36Z",
+  upload: 0, download: 5294822276,
+  used_bytes: 5294822276, total_bytes: 53687091200,
+  expire: 1798302436, days_left: 6, interval_hours: 1, servers_count: 9
+};
+const DEFAULT_SERVERS = [
+  {name:"🇩🇪 Германия [Hysteria2]",flag:"🇩🇪",country:"Германия",protocol:"Hysteria2",type:"hysteria2",server:"48.102.232.224",port:"1935"},
+  {name:"🇩🇪 Германия [VLESS Reality]",flag:"🇩🇪",country:"Германия",protocol:"VLESS Reality",type:"vless",server:"48.102.232.224",port:"443"},
+  {name:"🇩🇪 Германия [VMESS WebSocket]",flag:"🇩🇪",country:"Германия",protocol:"VMESS WebSocket",type:"vmess",server:"48.102.232.224",port:"2053"},
+  {name:"🇩🇪 Германия [VLESS XHTTP]",flag:"🇩🇪",country:"Германия",protocol:"VLESS XHTTP",type:"vless",server:"48.102.232.224",port:"2087"},
+  {name:"🇳🇱 Нидерланды [Hysteria2]",flag:"🇳🇱",country:"Нидерланды",protocol:"Hysteria2",type:"hysteria2",server:"144.31.233.229",port:"1935"},
+  {name:"🇳🇱 Нидерланды [VLESS Reality]",flag:"🇳🇱",country:"Нидерланды",protocol:"VLESS Reality",type:"vless",server:"144.31.233.229",port:"443"},
+  {name:"🇳🇱 Нидерланды [VMESS WebSocket]",flag:"🇳🇱",country:"Нидерланды",protocol:"VMESS WebSocket",type:"vmess",server:"144.31.233.229",port:"2053"},
+  {name:"🇳🇱 Нидерланды [VLESS XHTTP]",flag:"🇳🇱",country:"Нидерланды",protocol:"VLESS XHTTP",type:"vless",server:"144.31.233.229",port:"2087"},
+  {name:"🇦🇹 Австрия [VLESS Reality]",flag:"🇦🇹",country:"Австрия",protocol:"VLESS Reality",type:"vless",server:"195.133.88.46",port:"443"}
+];
+
+/* ─────────── утилиты ─────────── */
+const $ = s => document.querySelector(s);
+const fmtGB = b => (b / 1024**3).toLocaleString("ru-RU", {minimumFractionDigits:2, maximumFractionDigits:2});
+const fmtDate = ts => new Date(ts * 1000).toLocaleDateString("ru-RU", {day:"2-digit", month:"2-digit", year:"numeric"});
+const fmtDateTime = d => d.toLocaleString("ru-RU", {day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit"});
+
+function freshLabel(iso){
+  const min = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (min < 1)  return ["только что", false];
+  if (min < 60) return [`${min} мин назад`, min > 45];
+  const h = Math.floor(min / 60);
+  return [`${h} ч ${min % 60} мин назад`, true];
+}
+
+function toast(msg){
+  $("#toast-text").textContent = msg;
+  const t = $("#toast");
+  t.classList.add("show");
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+async function copyText(text, label){
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  toast(label || "Скопировано ✓");
+}
+
+/* ─────────── рендер ─────────── */
+function renderStats(s){
+  const used = s.used_bytes, total = s.total_bytes || 1;
+  const pct  = Math.min(100, used / total * 100);
+  const left = Math.max(0, total - used);
+
+  $("#used-gb").textContent  = fmtGB(used);
+  $("#total-gb").textContent = fmtGB(total);
+  $("#pct-label").textContent = pct.toLocaleString("ru-RU", {maximumFractionDigits:1}) + "%";
+  $("#m-used").textContent  = fmtGB(used) + " ГБ";
+  $("#m-left").textContent  = fmtGB(left) + " ГБ";
+  $("#m-total").textContent = fmtGB(total) + " ГБ";
+
+  setTimeout(() => { $("#bar-fill").style.width = pct + "%"; }, 250);
+
+  if (s.expire){
+    const days = Math.max(0, Math.ceil((s.expire * 1000 - Date.now()) / 86400000));
+    $("#expire-pill").innerHTML =
+      `Истекает: ${fmtDate(s.expire)}<small>через ${days} ${plural(days,"день","дня","дней")}</small>`;
+  }
+
+  const [label, stale] = freshLabel(s.fetched_at);
+  $("#fresh-line").classList.toggle("stale", stale);
+  $("#fresh-text").textContent = `Обновлено: ${fmtDateTime(new Date(s.fetched_at))} (${label})`;
+}
+
+function plural(n, one, few, many){
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return few;
+  return many;
+}
+
+function renderServers(list){
+  const grid = $("#servers-grid");
+  grid.innerHTML = list.map(s => `
+    <div class="srv">
+      <div class="flag">${s.flag || "🌐"}</div>
+      <div class="info">
+        <div class="cn">${s.country || s.name}</div>
+        <div class="meta">
+          <span class="chip">${s.protocol || s.type || "VPN"}</span>
+          <span class="hp">${s.server}:${s.port}</span>
+        </div>
+      </div>
+    </div>`).join("");
+  $("#count-chip").textContent = list.length + " шт.";
+  $("#srv-badge").textContent  = list.length + " серверов";
+}
+
+function renderLinks(){
+  $("#url-main").textContent  = LINKS.main;
+  $("#url-clash").textContent = LINKS.clash;
+  $("#open-main").href  = LINKS.main;
+  $("#open-clash").href = LINKS.clash;
+}
+
+async function load(){
+  renderLinks();
+  renderServers(DEFAULT_SERVERS);
+  renderStats(DEFAULT_STATS);
+
+  try{
+    const [sr, sv] = await Promise.all([
+      fetch(`data/stats.json?v=${Date.now()}`,   {cache:"no-store"}),
+      fetch(`data/servers.json?v=${Date.now()}`, {cache:"no-store"}),
+    ]);
+    if (sr.ok)  renderStats(await sr.json());
+    if (sv.ok){
+      const d = await sv.json();
+      if (Array.isArray(d.servers) && d.servers.length) renderServers(d.servers);
+    }
+  }catch(e){ /* офлайн-режим: остаются встроенные данные */ }
+}
+
+/* ─────────── события ─────────── */
+document.addEventListener("click", e => {
+  const btn = e.target.closest("[data-copy-target]");
+  if (btn){
+    const el = document.getElementById(btn.dataset.copyTarget);
+    copyText(el.textContent.trim(), "Ссылка скопирована ✓");
+  }
+});
+$("#copy-mirror").addEventListener("click", () => copyText(LINKS.mirror, "Резервная ссылка скопирована ✓"));
+$("#copy-mirror-clash").addEventListener("click", () => copyText(LINKS.mirrorClash, "Резервная ссылка скопирована ✓"));
+
+/* появление карточек при скролле */
+const io = new IntersectionObserver(es => {
+  es.forEach(en => { if (en.isIntersecting){ en.target.classList.add("vis"); io.unobserve(en.target); } });
+}, {threshold:.12});
+document.querySelectorAll(".card").forEach(c => io.observe(c));
+
+load();
+setInterval(load, 5 * 60 * 1000); /* раз в 5 минут перечитываем свежие данные */
+</script>
+</body>
+</html>
