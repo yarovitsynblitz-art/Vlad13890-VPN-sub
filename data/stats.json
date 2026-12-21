@@ -1,11 +1,11 @@
 {
-  "fetched_at": "2026-12-21T07:55:32Z",
+  "fetched_at": "2026-12-21T17:55:54Z",
   "upload": 0,
-  "download": 75220930797,
-  "used_bytes": 75220930797,
+  "download": 75243677719,
+  "used_bytes": 75243677719,
   "total_bytes": 53687091200,
   "expire": 1798302436,
-  "days_left": 6,
+  "days_left": 5,
   "interval_hours": 1,
   "servers_count": 9
 }
