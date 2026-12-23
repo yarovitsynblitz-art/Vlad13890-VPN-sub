@@ -1,6 +1,6 @@
 #profile-title: 🧡 Vlad13890 VPN
 #profile-update-interval: 1
-#subscription-userinfo: upload=0; download=75250714678; total=53687091200; expire=1798302436
+#subscription-userinfo: upload=0; download=75252390693; total=53687091200; expire=1798302436
 #profile-web-page-url: https://yarovitsynblitz-art.github.io/Vlad13890-VPN-sub/
 #support-url: https://t.me/desertvpn_support_bot
 #announce: base64:8J+noSBWbGFkMTM4OTAgVlBOIMK3INC+0YHRgtCw0LvQvtGB0YwgNCDQtNC9LiDCtyA3MC4xINC40LcgNTAg0JPQkSDCtyDRgdC10YDQstC10YDRiyDQvtCx0L3QvtCy0LvRj9GO0YLRgdGPINC60LDQttC00YvQtSAzMCDQvNC40L0g4pqh
