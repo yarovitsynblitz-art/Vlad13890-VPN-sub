@@ -111,7 +111,7 @@ proxies:
   port: 443
   reality-opts:
     public-key: 5_LT4F3YLVz5l6euWR-VoOtcxvt96hhoZg4gjc5Ka3c
-    short-id: 88ba3d5fe7e7
+    short-id: ''
   server: 144.31.233.229
   servername: linden-wharf.justext.space
   tcp-opts: {}
